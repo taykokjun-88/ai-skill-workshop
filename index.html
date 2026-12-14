@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>AI Skills for Administrative Productivity | UBD Workshop</title>
 <link rel="icon" type="image/png" href="assets/kit/favicon.png">
+<script>document.documentElement.className+=" js"</script>
 <style>
 :root{
   --primary:#325494; --navy:#1A365D; --gold:#EAA11F; --gold-text:#8A5A00;
@@ -116,6 +117,10 @@ tr:last-child td{border-bottom:0}
 .compare td.r{font-weight:600;color:var(--navy);width:170px}
 .focus{display:inline-block;margin-top:14px;background:#FFF4DC;border:1px solid #F1D69A;color:#6B4400;border-radius:6px;padding:10px 14px;font-size:14.5px}
 
+/* scroll reveal: each section zooms in */
+.js .reveal{opacity:0;transform:scale(.9) translateY(24px);transform-origin:50% 0;transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);will-change:transform,opacity}
+.js .reveal.in{opacity:1;transform:none;will-change:auto}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 /* subnav + buttons */
 .subnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .subnav .container{display:flex;gap:4px;overflow-x:auto}
@@ -187,7 +192,7 @@ tr:last-child td{border-bottom:0}
 .rules label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;color:var(--text);font-size:15px}
 .rules input[type=checkbox],.reflect input{width:18px;height:18px;margin-top:3px;accent-color:var(--navy);flex:none}
 
-.wb-side{position:sticky;top:56px;display:flex;flex-direction:column;gap:16px}
+.wb-side{position:sticky;top:56px;display:flex;flex-direction:column;gap:16px;margin-top:48px}
 .kitbox{display:flex;gap:10px;align-items:flex-end;background:var(--navy);border-radius:8px;padding:14px 14px 10px;overflow:visible}
 .kitbox .kit{width:104px;flex:none;margin-top:-62px}
 .kitbox .bubble{margin-bottom:10px;max-width:none;flex:1;font-size:14px}
@@ -901,6 +906,16 @@ if(!S.steps||!S.steps.length)S.steps=['','',''];
 fillForm();refresh(false);updateReflect();
 })();
 
+</script>
+<script>
+(function(){
+  var els=Array.prototype.slice.call(document.querySelectorAll('.facts, section > .container, footer .fwrap'));
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0,rootMargin:'0px 0px -12% 0px'});
+  els.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+})();
 </script>
 </body>
 </html>
