@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>AI Skills for Administrative Productivity | UBD Workshop</title>
+<link rel="icon" type="image/png" href="assets/kit/favicon.png">
 <style>
 :root{
   --primary:#325494; --navy:#1A365D; --gold:#EAA11F; --gold-text:#8A5A00;
@@ -33,12 +34,13 @@ a{color:var(--primary)}
 .hero{background:linear-gradient(135deg,var(--primary),var(--navy));color:#fff;padding:64px 0 76px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.10;
   background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:40px 40px}
-.hero .container{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero .container{position:relative;z-index:1;display:block;min-height:420px}
+.hero .container>div:first-child{max-width:540px}
 .eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:5px 14px;border-radius:999px;margin-bottom:22px}
 .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.6vw,46px);line-height:1.18;margin-bottom:16px}
 .hero .motto{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.4vw,24px);color:var(--gold);margin-bottom:16px}
 .hero p.lead{color:#DCE6F2;max-width:560px;font-size:17px}
-.hero svg.art{width:100%;height:auto;max-width:430px;justify-self:end}
+.hero svg.art{height:auto}
 
 /* key facts */
 .facts{margin-top:-38px;position:relative;z-index:2}
@@ -114,6 +116,150 @@ tr:last-child td{border-bottom:0}
 .compare td.r{font-weight:600;color:var(--navy);width:170px}
 .focus{display:inline-block;margin-top:14px;background:#FFF4DC;border:1px solid #F1D69A;color:#6B4400;border-radius:6px;padding:10px 14px;font-size:14.5px}
 
+/* subnav + buttons */
+.subnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.subnav .container{display:flex;gap:4px;overflow-x:auto}
+.subnav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-size:14px;font-weight:600;padding:12px 12px;border-bottom:3px solid transparent}
+.subnav a:hover,.subnav a:focus-visible{border-bottom-color:var(--gold);outline:none}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid transparent;font-family:inherit;line-height:1.2}
+.btn-gold{background:var(--gold);color:#1A202C}
+.btn-gold:hover{background:#D97706;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-line{background:#fff;color:var(--primary);border-color:var(--primary)}
+.btn-line:hover{background:#EEF3FA}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--primary)}
+.btn:focus-visible,.chip:focus-visible,.ib:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+/* Kit mascot */
+.kit img{width:100%;height:auto;display:block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
+.kit.idle img{animation:bob 3.2s ease-in-out infinite}
+.kit.pop img{animation:pop .6s ease}
+@media(prefers-reduced-motion:reduce){.kit.idle img,.kit.pop img{animation:none}}
+.bubble{position:relative;background:#fff;color:var(--navy);border-radius:14px;padding:11px 15px;font-size:14.5px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.16);max-width:230px}
+.bubble::after{content:"";position:absolute;bottom:-9px;left:30px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.scene{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;padding-top:78px;width:100%;max-width:470px;justify-self:end}
+.scene .kit{width:38%;margin-right:-6%;position:relative;z-index:2;flex:none}
+.scene svg.art{width:70%;max-width:none;justify-self:auto}
+.scene .bubble{position:absolute;left:0;top:0;z-index:3}
+
+/* quiz */
+.quiz{margin-top:34px;display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center;border-left:5px solid var(--gold)}
+.quiz h3{font-size:20px;color:var(--navy);margin-bottom:4px}
+.quiz .sub{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.qtext{font-size:17px;color:var(--text);background:#F1F5F9;border-radius:8px;padding:14px 16px;margin-bottom:14px;min-height:80px}
+.qbtns{display:flex;gap:10px;flex-wrap:wrap}
+.qbtns button{flex:1;min-width:110px;padding:11px 14px;font:inherit;font-weight:600;border:1.5px solid var(--primary);color:var(--primary);background:#fff;border-radius:8px;cursor:pointer}
+.qbtns button:hover:not(:disabled){background:#EEF3FA}
+.qbtns button:disabled{cursor:default;opacity:.65}
+.qbtns button.right{background:#E6F4EA;border-color:#2F855A;color:#1E5C3B;opacity:1}
+.qbtns button.wrong{background:#FDECEC;border-color:#C53030;color:#8A1F1F;opacity:1}
+.qfb{margin-top:12px;font-size:15px;min-height:46px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:13.5px;color:var(--muted)}
+
+.quiz .kit{width:190px;height:300px}
+.quiz .kit img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+/* workbench */
+.wb{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.wb-form{display:flex;flex-direction:column;gap:18px}
+.wstep{position:relative;padding-left:64px}
+.wstep .sn{position:absolute;left:18px;top:22px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:700;display:flex;align-items:center;justify-content:center}
+.wstep h3{font-size:18px;color:var(--primary);margin-bottom:4px}
+.hint{font-size:13.5px;color:var(--muted);margin-top:6px}
+.wstep label{display:block;font-weight:600;color:var(--navy);font-size:14px;margin:12px 0 4px}
+.wstep input[type=text],.wstep textarea,.test textarea{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #CBD5E1;border-radius:6px;background:#fff;color:var(--text)}
+.wstep textarea,.test textarea{min-height:76px;resize:vertical}
+.wstep input:focus,.wstep textarea:focus,.test textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--primary);background:#fff;color:var(--primary);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{background:#EEF3FA}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stepList{list-style:none;margin-top:6px}
+.stepList li{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.stepList .n{width:22px;font-weight:700;color:var(--gold-text);flex:none}
+.stepList input{flex:1}
+.ib{border:1px solid var(--border);background:#fff;border-radius:6px;width:32px;height:36px;cursor:pointer;color:var(--navy);font-size:13px;flex:none}
+.ib:hover{background:#F1F5F9}
+.rules label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;color:var(--text);font-size:15px}
+.rules input[type=checkbox],.reflect input{width:18px;height:18px;margin-top:3px;accent-color:var(--navy);flex:none}
+
+.wb-side{position:sticky;top:56px;display:flex;flex-direction:column;gap:16px}
+.kitbox{display:flex;gap:10px;align-items:flex-end;background:var(--navy);border-radius:8px;padding:14px 14px 10px;overflow:visible}
+.kitbox .kit{width:104px;flex:none;margin-top:-62px}
+.kitbox .bubble{margin-bottom:10px;max-width:none;flex:1;font-size:14px}
+.kitbox .bubble::after{display:none}
+.meter{padding:18px 20px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;color:var(--navy);font-weight:600}
+.meter .bar{height:12px;background:#E2E8F0;border-radius:999px;overflow:hidden}
+.meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--gold));transition:width .35s}
+.checks{list-style:none;margin-top:12px;font-size:13.5px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.checks li::before{content:"\25CB";color:#94A3B8;margin-right:7px}
+.checks li.ok{color:#1E5C3B}
+.checks li.ok::before{content:"\25CF";color:#2F855A}
+.preview{padding:0;overflow:hidden}
+.preview .bar2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#F1F5F9;border-bottom:1px solid var(--border)}
+.preview .bar2 strong{color:var(--navy);font-size:14px}
+.preview .acts{display:flex;gap:8px}
+.preview .btn{padding:7px 12px;font-size:13.5px}
+.preview pre{border:0;border-radius:0;max-height:360px;overflow:auto;background:#fff}
+.saved{font-size:12.5px;color:var(--muted);padding:8px 16px;border-top:1px solid var(--border)}
+.test .acts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.reflect{list-style:none;margin-top:8px}
+.reflect label{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:15px;font-weight:400;color:var(--text)}
+.reflectMsg{margin-top:8px;font-size:14.5px;background:#FFF4DC;border:1px solid #F1D69A;border-radius:6px;padding:10px 12px;color:#6B4400}
+.privacy{margin-top:22px;font-size:13.5px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.privacy .ico{width:24px;height:24px;color:var(--primary)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:100;border:1px solid var(--gold)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:900px){
+  .wb{grid-template-columns:1fr}
+  .wb-side{position:static}
+  .quiz{grid-template-columns:1fr;text-align:left}
+  .quiz .kit{width:130px;height:200px}
+  .wstep{padding-left:20px;padding-top:58px}
+  .wstep .sn{left:20px;top:16px}
+  .scene{margin:0 auto}
+  .checks{grid-template-columns:1fr}
+}
+
+
+/* illustrated Kit placements */
+.hero-art{position:absolute;right:0;top:0;bottom:0;aspect-ratio:16/9;max-width:78%;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
+.hero-art .bubble{position:absolute;right:29%;top:7%;max-width:210px;font-size:14.5px}
+.hero-art .bubble::after{left:auto;right:26px}
+.about-grid{display:grid;grid-template-columns:1fr 250px;gap:30px;align-items:center;margin-bottom:34px}
+.about-grid .intro{margin-bottom:0}
+.about-kit{width:100%;height:auto;max-height:250px;object-fit:contain;justify-self:end}
+.def .def-img{height:170px;width:auto;max-width:100%;object-fit:contain;align-self:center}
+.callout{display:grid;grid-template-columns:1fr 150px;gap:18px 22px;align-items:start}
+.callout>h3,.callout>p,.callout>svg{grid-column:1}
+.callout>.callout-kit{grid-column:2;grid-row:1 / span 3;align-self:end;width:100%;height:auto;max-height:260px;object-fit:contain}
+.skill .head .skill-kit{margin-left:auto;height:92px;width:auto;margin-top:-18px}
+.prep-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.prep-head img{height:150px;width:auto;margin-bottom:-4px}
+.fwelcome{display:flex;align-items:center;gap:16px}
+.fwelcome img{height:170px;width:auto;flex:none;margin-top:-8px}
+.bubble.left::after{left:-9px;bottom:auto;top:22px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.fwelcome .bubble{color:var(--navy);font-size:14.5px}
+@media(max-width:900px){
+  .hero .container{min-height:0}
+  .hero{display:flex;flex-direction:column}
+  .hero-art{order:2;position:relative;aspect-ratio:16/9;max-width:none;width:100%;margin-top:20px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+  .hero-art .bubble{right:30%;top:5%;max-width:165px;font-size:12.5px;padding:8px 11px}
+  .about-grid{grid-template-columns:1fr}
+  .about-kit{max-height:200px;justify-self:center}
+  .callout{grid-template-columns:1fr}
+  .callout>.callout-kit{grid-column:1;grid-row:auto;max-height:200px;justify-self:center}
+  .prep-head img{height:100px}
+  .skill .head .skill-kit{height:70px}
+}
+
 /* skill cards */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
 .skill{position:relative;padding-top:34px;border-top:4px solid var(--gold)}
@@ -121,7 +267,7 @@ tr:last-child td{border-bottom:0}
 .skill .head .ico{width:46px;height:46px;padding:10px;background:var(--navy);color:var(--gold);border-radius:8px}
 .skill h3{font-size:18px;color:var(--primary);line-height:1.2}
 .tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#FFF4DC;color:var(--gold-text);border:1px solid #F1D69A;padding:1px 10px;border-radius:999px;margin-top:4px}
-.skill::before{content:"TOOL CARD";position:absolute;top:8px;right:14px;font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+.skill::before{content:"TOOL CARD";position:absolute;top:8px;left:20px;font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
 pre{background:#F1F5F9;border:1px solid var(--border);border-radius:6px;padding:14px 16px;font-family:Consolas,Menlo,monospace;font-size:12.8px;line-height:1.6;white-space:pre-wrap;color:#1F2937}
 
 /* prepare */
@@ -140,7 +286,6 @@ footer a{color:#fff}
 
 @media(max-width:860px){
   .hero .container{grid-template-columns:1fr}
-  .hero svg.art{max-width:340px;justify-self:center}
   .hands{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr}
   .arrow{transform:rotate(90deg);justify-self:center}
@@ -179,62 +324,26 @@ footer a{color:#fff}
   <div>Private workshop page</div>
 </div></div>
 
+<nav class="subnav" aria-label="Page sections"><div class="container">
+  <a href="#about">About</a><a href="#psa">Prompt, Skill, Agent</a><a href="#workbench">Skill Workbench</a><a href="#programme">Programme</a><a href="#examples">Examples</a><a href="#prepare">Prepare</a>
+</div></nav>
+
 <header class="hero">
+  <div class="hero-art">
+      <img src="assets/kit/kit-hero-banner.webp" alt="Kit the robot waving beside an open toolbox with documents, a wrench, a pencil and a ruler" width="1920" height="1080" fetchpriority="high">
+      <div class="bubble">Hello! I&rsquo;m <b>Kit</b>. Let&rsquo;s build your first Skill today.</div>
+    </div>
   <div class="container">
     <div>
       <div class="eyebrow">Hands-on Workshop</div>
       <h1>AI Skills for Administrative Productivity</h1>
       <div class="motto">Build your own toolkit.</div>
       <p class="lead">A practical, hands-on session on building reusable AI Skills, so that routine administrative tasks become reliable, repeatable workflows.</p>
+      <div class="cta"><a class="btn btn-gold" href="#workbench">Start building your Skill</a><a class="btn btn-ghost" href="#psa">Prompt, Skill or Agent?</a></div>
     </div>
 
     <!-- hero illustration: the toolkit -->
-    <svg class="art" viewBox="0 0 400 330" role="img" aria-label="Illustration of an open toolbox holding a document, a wrench, a pencil and a ruler">
-      <!-- document -->
-      <g transform="rotate(-5 175 120)">
-        <rect x="120" y="22" width="110" height="150" rx="6" fill="#F8F9FA"/>
-        <rect x="134" y="38" width="50" height="7" rx="3" fill="#EAA11F"/>
-        <rect x="134" y="56" width="82" height="4" rx="2" fill="#94A3B8"/>
-        <rect x="134" y="68" width="76" height="4" rx="2" fill="#94A3B8"/>
-        <rect x="134" y="80" width="82" height="4" rx="2" fill="#94A3B8"/>
-        <rect x="134" y="98" width="30" height="4" rx="2" fill="#325494"/>
-        <rect x="134" y="110" width="70" height="4" rx="2" fill="#94A3B8"/>
-        <rect x="134" y="122" width="60" height="4" rx="2" fill="#94A3B8"/>
-      </g>
-      <!-- wrench -->
-      <g transform="translate(14 34) rotate(-22 60 80) scale(2.5)" fill="none" stroke="#EAA11F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M33 5a10 10 0 0 0-9.5 13.5L6.5 35.5a4.6 4.6 0 0 0 6.5 6.5l17-17A10 10 0 0 0 43 15l-6.5 6.5-6-1-1-6L36 8z" fill="#1A365D"/>
-      </g>
-      <!-- pencil -->
-      <g transform="rotate(14 290 110)">
-        <rect x="270" y="34" width="26" height="128" fill="#EAA11F"/>
-        <rect x="270" y="34" width="26" height="14" fill="#F8F9FA"/>
-        <line x1="283" y1="48" x2="283" y2="162" stroke="#C58A1C" stroke-width="2"/>
-        <path d="M270 162h26l-13 28z" fill="#F1D69A"/>
-        <path d="M277 178h12l-6 12z" fill="#1A365D"/>
-      </g>
-      <!-- ruler -->
-      <g transform="rotate(-12 335 120)">
-        <rect x="320" y="60" width="34" height="120" rx="3" fill="#F8F9FA"/>
-        <g stroke="#325494" stroke-width="2">
-          <line x1="320" y1="74" x2="336" y2="74"/><line x1="320" y1="90" x2="330" y2="90"/>
-          <line x1="320" y1="106" x2="336" y2="106"/><line x1="320" y1="122" x2="330" y2="122"/>
-          <line x1="320" y1="138" x2="336" y2="138"/><line x1="320" y1="154" x2="330" y2="154"/>
-        </g>
-      </g>
-      <!-- toolbox body -->
-      <rect x="40" y="170" width="320" height="140" rx="10" fill="#254677" stroke="#EAA11F" stroke-width="3"/>
-      <rect x="40" y="170" width="320" height="34" rx="10" fill="#1A365D" stroke="#EAA11F" stroke-width="3"/>
-      <line x1="40" y1="236" x2="360" y2="236" stroke="#EAA11F" stroke-width="2" opacity=".55"/>
-      <rect x="176" y="190" width="48" height="36" rx="5" fill="#EAA11F"/>
-      <circle cx="200" cy="205" r="5" fill="#1A365D"/>
-      <rect x="196" y="208" width="8" height="12" rx="2" fill="#1A365D"/>
-      <g fill="#EAA11F"><circle cx="64" cy="188" r="4"/><circle cx="336" cy="188" r="4"/><circle cx="64" cy="290" r="4"/><circle cx="336" cy="290" r="4"/></g>
-      <!-- label plate -->
-      <rect x="140" y="252" width="120" height="34" rx="4" fill="none" stroke="#F8F9FA" stroke-width="2"/>
-      <text x="200" y="274" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#F8F9FA" letter-spacing="3">SKILLS</text>
-    </svg>
-  </div>
+      </div>
 </header>
 <div class="rail"></div>
 
@@ -247,11 +356,12 @@ footer a{color:#fff}
   </div>
 </div>
 
-<section>
+<section id="about">
   <div class="container">
     <h2>About the workshop</h2>
     <div class="rule"></div>
-    <p class="intro">This session is for UBD administrative staff, including Faculty Academic Registrars (AR) and other relevant staff. Think of each AI Skill as a tool in your toolkit: built once, kept ready, and used whenever the task comes round again. The emphasis is on doing, so every participant leaves with something they can use in their own office.</p>
+    <div class="about-grid"><p class="intro">This session is for UBD administrative staff, including Faculty Academic Registrars (AR) and other relevant staff. Think of each AI Skill as a tool in your toolkit: built once, kept ready, and used whenever the task comes round again. The emphasis is on doing, so every participant leaves with something they can use in their own office.</p>
+    <img class="about-kit" src="assets/kit/kit-toolbox.webp" alt="Kit standing beside an open toolbox" loading="lazy"></div>
 
     <div class="pillars">
       <div class="card pillar"><div class="badge"><svg class="ico"><use href="#i-wrench"/></svg><b>1</b></div><h3>AI Skills</h3><div class="thread">The tool</div><p>Understand how to create and use Skills to support daily work, so that a good way of doing a task is written down once and reused.</p></div>
@@ -270,7 +380,7 @@ footer a{color:#fff}
 </section>
 <div class="rail light"></div>
 
-<section class="alt">
+<section class="alt" id="psa">
   <div class="container">
     <h2>Prompt, Skill or Agent?</h2>
     <div class="rule"></div>
@@ -278,7 +388,7 @@ footer a{color:#fff}
 
     <div class="trio">
       <div class="card def">
-        <div class="badge"><svg class="ico"><use href="#i-pencil"/></svg></div>
+        <img class="def-img" src="assets/kit/kit-concept-prompt.webp" alt="Kit writing a single request in the air" loading="lazy">
         <h3>Prompt</h3>
         <div class="analogy">An instruction you give, once</div>
         <p>A single request typed to the AI for the task in front of you. It lasts for that conversation, and you write it again next time.</p>
@@ -286,7 +396,7 @@ footer a{color:#fff}
       </div>
       <svg class="ico arrow"><use href="#i-arrow"/></svg>
       <div class="card def">
-        <div class="badge"><svg class="ico"><use href="#i-wrench"/></svg></div>
+        <img class="def-img" src="assets/kit/kit-concept-skill.webp" alt="Kit holding a wrench in front of a saved blueprint" loading="lazy">
         <h3>Skill</h3>
         <div class="analogy">A tool you build once and keep</div>
         <p>A saved, reusable set of instructions for one kind of task, covering the steps, the format and the rules. The AI follows it each time, so results stay consistent.</p>
@@ -294,7 +404,7 @@ footer a{color:#fff}
       </div>
       <svg class="ico arrow"><use href="#i-arrow"/></svg>
       <div class="card def">
-        <div class="badge"><svg class="ico"><use href="#i-agent"/></svg></div>
+        <img class="def-img" src="assets/kit/kit-concept-agent.webp" alt="Kit in a hard hat carrying a toolbox, ready for a whole job" loading="lazy">
         <h3>Agent</h3>
         <div class="analogy">An assistant who uses the toolkit</div>
         <p>An AI given a goal rather than a single task. It plans the steps, decides which tools and Skills to use, and carries the work through, so it needs clear limits and human review.</p>
@@ -314,6 +424,23 @@ footer a{color:#fff}
       </table>
     </div>
     <div class="focus"><strong>In this workshop:</strong> we practise prompts, build Skills hands-on, and introduce agents for awareness.</div>
+
+    <div class="card quiz" id="quiz">
+      <div class="kit" id="qKit" data-kit="point"></div>
+      <div id="qBox">
+        <h3>Quick check: Prompt, Skill or Agent?</h3>
+        <p class="sub">Read the situation, then choose. Five situations, one answer each.</p>
+        <p class="qtext" id="qText"></p>
+        <div class="qbtns" id="qBtns">
+          <button type="button" data-a="Prompt">Prompt</button>
+          <button type="button" data-a="Skill">Skill</button>
+          <button type="button" data-a="Agent">Agent</button>
+        </div>
+        <div class="qfb" id="qFb" aria-live="polite"></div>
+        <div class="qfoot"><span id="qCount"></span><button type="button" class="btn btn-navy" id="qNext" hidden>Next situation</button></div>
+      </div>
+    </div>
+
   </div>
 </section>
 <div class="rail light"></div>
@@ -339,6 +466,7 @@ footer a{color:#fff}
           <rect x="188" y="68" width="62" height="4" rx="2" fill="#94A3B8"/>
           <rect x="188" y="80" width="40" height="4" rx="2" fill="#94A3B8"/>
         </svg>
+        <img class="callout-kit" src="assets/kit/kit-laptop.webp" alt="Kit typing on a laptop" loading="lazy">
       </div>
       <div class="card">
         <strong style="color:var(--navy)">Suggested applications</strong>
@@ -352,7 +480,111 @@ footer a{color:#fff}
 </section>
 <div class="rail light"></div>
 
-<section class="alt">
+<section class="alt" id="workbench">
+  <div class="container">
+    <h2>Skill Workbench: build your own Skill</h2>
+    <div class="rule"></div>
+    <p class="intro">Work through the five steps below. Your Skill takes shape on the right as you type, and Kit tells you what to improve next. When it reaches 100%, copy it and test it in your own AI tool.</p>
+
+    <div class="wb">
+      <div class="wb-form">
+        <div class="card wstep">
+          <div class="sn">1</div>
+          <h3>Choose a starting point</h3>
+          <div class="chips" id="presets" role="group" aria-label="Starting points"></div>
+          <p class="hint">Pick one to pre-fill the form, then change anything to suit your own work. Or start blank.</p>
+        </div>
+
+        <div class="card wstep">
+          <div class="sn">2</div>
+          <h3>Name it and say what it is for</h3>
+          <label for="fName">Skill name</label>
+          <input type="text" id="fName" placeholder="e.g. meeting-minutes" autocomplete="off">
+          <label for="fDesc">When should the AI use it? (one line)</label>
+          <input type="text" id="fDesc" placeholder="e.g. Use when asked to prepare minutes from meeting notes." autocomplete="off">
+          <label for="fPurpose">Purpose: what problem does it solve?</label>
+          <textarea id="fPurpose" placeholder="e.g. Turn raw notes into clear, formal minutes in our office format."></textarea>
+        </div>
+
+        <div class="card wstep">
+          <div class="sn">3</div>
+          <h3>Inputs and steps</h3>
+          <label for="fInputs">What will you give the AI?</label>
+          <textarea id="fInputs" placeholder="e.g. Raw notes, the date, the list of attendees."></textarea>
+          <label>Steps (aim for 3 to 6, one action each)</label>
+          <ul class="stepList" id="stepList"></ul>
+          <button type="button" class="btn btn-line" id="addStep">+ Add a step</button>
+        </div>
+
+        <div class="card wstep">
+          <div class="sn">4</div>
+          <h3>Output and style</h3>
+          <label for="fOutput">How should the result look?</label>
+          <textarea id="fOutput" placeholder="e.g. Headings, a table of action points, under 300 words."></textarea>
+          <label for="fTone">Tone and style</label>
+          <input type="text" id="fTone" placeholder="e.g. Formal and concise. British English." autocomplete="off">
+        </div>
+
+        <div class="card wstep">
+          <div class="sn">5</div>
+          <h3>Set the rules</h3>
+          <div class="rules" id="rules"></div>
+          <label for="fCustom">Add your own rule (optional)</label>
+          <input type="text" id="fCustom" placeholder="e.g. Always address the reader as Dear Sir/Madam." autocomplete="off">
+        </div>
+
+        <div class="card wstep test">
+          <div class="sn">6</div>
+          <h3>Test and refine</h3>
+          <p class="hint" style="margin-top:0">This page does not run the AI. Copy the test message, paste it into your own AI tool, and see how your Skill performs.</p>
+          <label for="fSample">Sample input (use made-up or anonymised material only)</label>
+          <textarea id="fSample" placeholder="Paste or type a short, anonymised sample here."></textarea>
+          <div class="acts">
+            <button type="button" class="btn btn-navy" id="copyTest">Copy test message</button>
+          </div>
+          <strong style="color:var(--navy);font-size:14px">How did it go?</strong>
+          <div class="reflect" id="reflect">
+            <label><input type="checkbox"> It followed my steps in order</label>
+            <label><input type="checkbox"> The output matched my format</label>
+            <label><input type="checkbox"> It flagged missing information instead of guessing</label>
+            <label><input type="checkbox"> The tone suited the reader</label>
+          </div>
+          <div class="reflectMsg" id="reflectMsg" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <aside class="wb-side" aria-label="Live preview of your Skill">
+        <div class="kitbox">
+          <div class="kit" id="kitLive" data-kit="wave"></div>
+          <div class="bubble" id="kitSay" aria-live="polite"></div>
+        </div>
+        <div class="card meter">
+          <div class="row"><span>Skill strength</span><span id="pct">0%</span></div>
+          <div class="bar"><div class="fill" id="fill"></div></div>
+          <ul class="checks" id="checks"></ul>
+        </div>
+        <div class="card preview">
+          <div class="bar2"><strong>Your Skill (SKILL.md)</strong>
+            <div class="acts">
+              <button type="button" class="btn btn-gold" id="copySkill">Copy</button>
+              <button type="button" class="btn btn-line" id="dlSkill">Download</button>
+              <button type="button" class="btn btn-line" id="resetAll">Clear</button>
+            </div>
+          </div>
+          <pre id="out"></pre>
+          <div class="saved" id="saved">Saved automatically on this device only.</div>
+        </div>
+      </aside>
+    </div>
+
+    <p class="privacy"><svg class="ico"><use href="#i-shield"/></svg><span>Everything you type stays in your own browser and is not sent anywhere. Please do not enter confidential or personal data.</span></p>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+
+<div class="rail light"></div>
+
+<section id="programme">
   <div class="container">
     <h2>Indicative programme</h2>
     <div class="rule"></div>
@@ -363,7 +595,7 @@ footer a{color:#fff}
           <tr><td class="t">2.00 &ndash; 2.15</td><td><strong>Welcome and framing</strong></td><td>Objectives, and where AI helps (and does not help) in administrative work.</td></tr>
           <tr><td class="t">2.15 &ndash; 2.40</td><td><strong>Prompting essentials</strong></td><td>Writing clear, structured prompts with examples.</td></tr>
           <tr><td class="t">2.40 &ndash; 3.00</td><td><strong>What is a Skill?</strong></td><td>Prompt, Skill or Agent: how they differ, and the anatomy of a Skill, with a live demonstration.</td></tr>
-          <tr><td class="t">3.00 &ndash; 3.40</td><td><strong>Build your own Skill</strong></td><td>Guided hands-on build, with support from the facilitator.</td></tr>
+          <tr><td class="t">3.00 &ndash; 3.40</td><td><strong>Build your own Skill</strong></td><td>Guided hands-on build using the Skill Workbench on this page, with support from the facilitator.</td></tr>
           <tr><td class="t">3.40 &ndash; 3.55</td><td><strong>Share and refine</strong></td><td>Short show-and-tell and knowledge sharing across offices.</td></tr>
           <tr><td class="t">3.55 &ndash; 4.00</td><td><strong>Wrap-up</strong></td><td>Next steps for applying Skills in your own office.</td></tr>
         </tbody>
@@ -374,13 +606,13 @@ footer a{color:#fff}
 </section>
 <div class="rail light"></div>
 
-<section>
+<section class="alt" id="examples">
   <div class="container">
     <h2>Example Skills</h2>
     <div class="rule"></div>
     <p class="intro">Illustrative tool cards for the kind of Skill participants may build. Each one defines a purpose, the inputs, the steps and the expected output.</p>
     <div class="skills">
-      <div class="card skill"><div class="head"><svg class="ico"><use href="#i-clip"/></svg><div><h3>Meeting Minutes</h3><span class="tag">Example</span></div></div>
+      <div class="card skill"><div class="head"><svg class="ico"><use href="#i-clip"/></svg><div><h3>Meeting Minutes</h3><span class="tag">Example</span></div><img class="skill-kit" src="assets/kit/kit-minutes.webp" alt="" loading="lazy"></div>
 <pre>Purpose: turn meeting notes into
 formal minutes.
 
@@ -395,7 +627,7 @@ Steps:
 
 Output: minutes in the office's
 standard format, formal tone.</pre></div>
-      <div class="card skill"><div class="head"><svg class="ico"><use href="#i-mail"/></svg><div><h3>Routine Email Replies</h3><span class="tag">Example</span></div></div>
+      <div class="card skill"><div class="head"><svg class="ico"><use href="#i-mail"/></svg><div><h3>Routine Email Replies</h3><span class="tag">Example</span></div><img class="skill-kit" src="assets/kit/kit-email.webp" alt="" loading="lazy"></div>
 <pre>Purpose: draft replies to common
 enquiries consistently.
 
@@ -416,10 +648,10 @@ before sending.</pre></div>
 
 <div class="rail light"></div>
 
-<section class="alt">
+<section id="prepare">
   <div class="container">
-    <h2>Preparing for the session</h2>
-    <div class="rule"></div>
+    <div class="prep-head"><div><h2>Preparing for the session</h2>
+    <div class="rule"></div></div><img src="assets/kit/kit-clipboard.webp" alt="" loading="lazy"></div>
     <div class="prep">
       <div class="card"><svg class="ico"><use href="#i-laptop"/></svg><h3>Bring</h3><ul><li>A laptop</li><li>One routine task you would like to simplify</li></ul></div>
       <div class="card"><svg class="ico"><use href="#i-shield"/></svg><h3>Please note</h3><ul><li>Use sample or anonymised material only</li><li>Do not enter confidential or personal data into AI tools</li></ul></div>
@@ -434,9 +666,241 @@ before sending.</pre></div>
     <div class="fgrid">
       <div><h4>Workshop</h4><p>AI Skills for Administrative Productivity<br>Tuesday, 19 January 2027, 2.00 pm &ndash; 4.00 pm<br>InTELECT Smart Classroom, CH Basement, UBD</p></div>
       <div><h4>Language Centre</h4><p>3rd Floor, UTH Building, Universiti Brunei Darussalam, Jalan Tungku Link, BE1410, Brunei Darussalam.<br><a href="mailto:office.lc@ubd.edu.bn">office.lc@ubd.edu.bn</a></p></div>
+      <div class="fwelcome"><img src="assets/kit/kit-welcome.webp" alt="" loading="lazy"><div class="bubble left">See you on Tuesday, 19 January!</div></div>
     </div>
     <div class="fbot">&copy; Universiti Brunei Darussalam. All Rights Reserved.</div>
   </div>
 </footer>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- Kit, the mascot (illustrated PNG/WebP set) ---------- */
+function renderKit(el,pose){
+  if(pose)el.setAttribute('data-kit',pose);
+  var p=el.getAttribute('data-kit');
+  if(el.getAttribute('data-shown')===p)return;
+  el.setAttribute('data-shown',p);
+  el.innerHTML='<img src="assets/kit/kit-'+p+'.webp" alt="" decoding="async">';
+  el.classList.add('idle');
+}
+function popKit(el){el.classList.add('pop');setTimeout(function(){el.classList.remove('pop');},700);}
+$$('[data-kit]').forEach(function(el){renderKit(el);});
+
+/* ---------- helpers ---------- */
+var toastEl=$('#toast'),toastT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show');},1800);}
+function copyText(t){
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(function(){return true;},function(){return fb();});}
+  return Promise.resolve(fb());
+}
+
+/* ---------- Quiz: Prompt, Skill or Agent ---------- */
+var Q=[
+ {t:'You ask the AI to make one paragraph sound more polite. You will not need this again.',a:'Prompt',w:'A one-off request typed for the task in front of you is a prompt.'},
+ {t:'Every week your office turns meeting notes into minutes in the same layout, tone and action-point table.',a:'Skill',w:'A repeatable task that must come out the same way each time is best saved as a Skill.'},
+ {t:'You say: "Prepare next week’s committee meeting." The AI checks the agenda, gathers papers, drafts the minutes and a cover email, then asks you before sending.',a:'Agent',w:'It is given a goal, plans its own steps and uses tools, with a human approving. That is an agent.'},
+ {t:'A saved set of rules for replying to student enquiries about deadlines, shared with colleagues so everyone replies consistently.',a:'Skill',w:'Written down once, reused by many people, one type of task: a Skill.'},
+ {t:'"Translate this sentence into Malay."',a:'Prompt',w:'A single, quick instruction. No need to save or build anything: a prompt.'}
+];
+var qi=0,qscore=0,qdone=false;
+var qText=$('#qText'),qFb=$('#qFb'),qCount=$('#qCount'),qNext=$('#qNext'),qBtns=$$('#qBtns button'),qKit=$('#qKit'),qBox=$('#qBox');
+function showQ(){
+  qdone=false;
+  if(qi>=Q.length){
+    qText.textContent='You got '+qscore+' out of '+Q.length+'.';
+    qFb.textContent=qscore>=4?'Excellent. You can tell them apart, which makes choosing the right approach much easier.':'Good effort. Remember: prompt = one request, Skill = a saved routine, agent = a goal it works towards.';
+    qBtns.forEach(function(b){b.style.display='none';});
+    qCount.textContent='Finished';
+    qNext.textContent='Try again';qNext.hidden=false;qNext.dataset.mode='again';
+    renderKit(qKit,qscore>=4?'cheer':'think');
+    return;
+  }
+  qText.textContent=Q[qi].t;
+  qFb.textContent='';
+  qBtns.forEach(function(b){b.style.display='';b.disabled=false;b.className='';});
+  qCount.textContent='Situation '+(qi+1)+' of '+Q.length;
+  qNext.hidden=true;qNext.dataset.mode='next';
+  renderKit(qKit,'point');
+}
+qBtns.forEach(function(b){b.addEventListener('click',function(){
+  if(qdone)return;qdone=true;
+  var ans=b.getAttribute('data-a'),q=Q[qi],ok=ans===q.a;
+  if(ok)qscore++;
+  qBtns.forEach(function(x){x.disabled=true;if(x.getAttribute('data-a')===q.a)x.classList.add('right');});
+  if(!ok)b.classList.add('wrong');
+  qFb.textContent=(ok?'Correct. ':'Not quite: it is a '+q.a+'. ')+q.w;
+  qNext.textContent=qi===Q.length-1?'See my score':'Next situation';qNext.hidden=false;
+  renderKit(qKit,ok?'thumbsup':'oops');popKit(qKit);
+});});
+qNext.addEventListener('click',function(){
+  if(qNext.dataset.mode==='again'){qi=0;qscore=0;}else{qi++;}
+  showQ();
+});
+showQ();
+
+/* ---------- Skill Workbench ---------- */
+var RULES=[
+ 'Never invent facts, names or dates',
+ 'Flag missing information instead of guessing',
+ 'Use British English',
+ 'Keep personal data out of the output',
+ 'Ask me before anything is sent or submitted',
+ 'Keep the output within the length stated above'
+];
+var PRESETS=[
+ {id:'meeting',label:'Meeting minutes',name:'meeting-minutes',desc:'Use when asked to prepare minutes from meeting notes or a transcript.',purpose:'Turn raw meeting notes into clear, formal minutes in our office format.',inputs:'Raw notes or a transcript; meeting title, date and time; attendees and apologies; the agenda.',steps:['List attendees and apologies.','Summarise the discussion under each agenda item in 2 to 3 sentences.','Record each decision clearly, starting with "It was agreed that".','List action points in a table: action, person responsible, deadline.','Note the date of the next meeting if it is given.'],output:'Minutes with these headings: Attendance, Agenda Items, Decisions, Action Points, Next Meeting. Action points in a table.',tone:'Formal and concise. British English. Past tense.',rules:[0,1,2],sample:'Staff meeting, 5 March. Present: Aisha, Hakim, Mei Ling. Apologies: Daniel.\nItem 1, registration timeline: discussed moving the add/drop deadline one week earlier. Hakim to confirm with the Registry.\nItem 2, room bookings: agreed to use the seminar room on Thursdays. Aisha to update the booking sheet by Friday.\nNext meeting: 19 March.'},
+ {id:'email',label:'Routine email replies',name:'routine-email-replies',desc:'Use when drafting a reply to a routine enquiry.',purpose:'Draft polite, accurate replies to common enquiries so that every reply is consistent.',inputs:'The email received; the facts and decision to include; the sender’s role (student, staff or external).',steps:['Identify exactly what the sender is asking.','Open with a polite greeting and acknowledge the request.','Answer using only the facts I have supplied.','State any next step or deadline clearly.','Close politely with my sign-off.'],output:'A short email: subject line, greeting, 2 to 4 short paragraphs and a sign-off. Under 150 words.',tone:'Polite, warm and professional. British English.',rules:[0,1,2,4],sample:'Email received from a student: "Dear Sir/Madam, may I know the deadline for submitting the course change form? Thank you, Nur."\nFacts to include: the deadline is Friday 22 January; the form is at the faculty office; submit it to the Academic Registrar’s office.'},
+ {id:'notice',label:'Event notice',name:'event-notice',desc:'Use when asked to draft a notice or announcement for an event.',purpose:'Draft a clear notice for a staff or student event from the key details I provide.',inputs:'Event title, date, time, venue, audience, what to bring, registration or contact details.',steps:['Write a clear title line with the date and time.','Say who the event is for and why it matters in one sentence.','List venue, what to bring and how to register.','Add a contact person for questions.'],output:'A notice of up to 120 words, with the date, time and venue on separate lines at the top.',tone:'Friendly but formal. British English.',rules:[0,1,2],sample:'Event: Library orientation. Date: Monday 1 February, 10.00 am. Venue: Library seminar room. For: new staff. Bring: staff ID. Register by 29 January with Hakim.'},
+ {id:'checklist',label:'Document checklist',name:'document-checklist',desc:'Use when checking a submission against a list of required documents.',purpose:'Check what has been submitted against the required list and report what is missing.',inputs:'The list of required documents; a list or summary of what the applicant submitted.',steps:['Compare each required document with what was submitted.','Mark each item as received, missing or unclear.','List the missing items first.','Draft a short, polite message asking for the missing items.'],output:'A table with three columns: document, status, note. Then a short message to the applicant.',tone:'Neutral and polite. British English.',rules:[0,1,3],sample:'Required: application form, copy of ID, transcript, two references.\nSubmitted: application form, transcript, one reference.'},
+ {id:'blank',label:'Start blank',name:'',desc:'',purpose:'',inputs:'',steps:['','',''],output:'',tone:'',rules:[],sample:''}
+];
+var KEY='ubd-skill-workshop-v1';
+var S={name:'',desc:'',purpose:'',inputs:'',steps:['','',''],output:'',tone:'',rules:[],custom:''};
+var preset='',sample='';
+var $name=$('#fName'),$desc=$('#fDesc'),$purpose=$('#fPurpose'),$inputs=$('#fInputs'),$output=$('#fOutput'),$tone=$('#fTone'),$custom=$('#fCustom'),$sample=$('#fSample');
+var $steps=$('#stepList'),$out=$('#out'),$fill=$('#fill'),$pct=$('#pct'),$checks=$('#checks'),$say=$('#kitSay'),$kitLive=$('#kitLive'),$presets=$('#presets'),$rules=$('#rules'),$saved=$('#saved');
+
+function slug(s){s=(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return s||'my-skill';}
+function titleOf(s){return slug(s).split('-').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(' ');}
+function filledSteps(){return S.steps.map(function(x){return x.trim();}).filter(Boolean);}
+function allRules(){var r=S.rules.map(function(i){return RULES[i];});if(S.custom.trim())r.push(S.custom.trim());return r;}
+
+function buildMd(){
+  var L=[],ph=function(x,t){return x&&x.trim()?x.trim():'('+t+')';};
+  L.push('---','name: '+slug(S.name),'description: '+ph(S.desc,'say when the AI should use this Skill'),'---','');
+  L.push('# '+titleOf(S.name),'');
+  L.push('## Purpose',ph(S.purpose,'what problem does this Skill solve?'),'');
+  L.push('## Inputs',ph(S.inputs,'what will you give the AI?'),'');
+  L.push('## Steps');
+  var st=filledSteps();
+  if(st.length){st.forEach(function(x,i){L.push((i+1)+'. '+x);});}else{L.push('(add at least 3 steps)');}
+  L.push('');
+  L.push('## Output format',ph(S.output,'how should the result look?'),'');
+  L.push('## Tone and style',ph(S.tone,'formal, friendly, British English...'),'');
+  L.push('## Rules');
+  var r=allRules();
+  if(r.length){r.forEach(function(x){L.push('- '+x);});}else{L.push('(tick at least 2 rules)');}
+  return L.join('\n');
+}
+
+var CRIT=[
+ {k:'name',t:'Name',m:'Give your Skill a short name, for example meeting-minutes.',f:function(){return S.name.trim().length>=3;}},
+ {k:'desc',t:'When to use',m:'Add one line saying when the AI should use this Skill.',f:function(){return S.desc.trim().length>=10;}},
+ {k:'purpose',t:'Purpose',m:'What problem does it solve? Write the purpose in one sentence.',f:function(){return S.purpose.trim().length>=10;}},
+ {k:'inputs',t:'Inputs',m:'Describe what you will give it: notes, an email, a list.',f:function(){return S.inputs.trim().length>=10;}},
+ {k:'steps',t:'3+ steps',m:'Add at least 3 steps. Short, clear steps work best.',f:function(){return filledSteps().length>=3;}},
+ {k:'output',t:'Output format',m:'Describe exactly how the result should look.',f:function(){return S.output.trim().length>=10;}},
+ {k:'rules',t:'2+ rules',m:'Tick at least 2 rules so the AI knows its limits.',f:function(){return allRules().length>=2;}}
+];
+var lastPct=-1,pctNow=0,reflAll=false,curPose='';
+function setKit(){
+  var pose=pctNow===100?(reflAll?'thumbsup':'cheer'):(pctNow===0?'wave':'wrench');
+  if(pose!==curPose){curPose=pose;renderKit($kitLive,pose);if(pose==='cheer'||pose==='thumbsup')popKit($kitLive);}
+}
+function refresh(save){
+  $out.textContent=buildMd();
+  var done=0,firstMissing=null;
+  $checks.innerHTML='';
+  CRIT.forEach(function(c){var ok=c.f();if(ok)done++;else if(!firstMissing)firstMissing=c;var li=document.createElement('li');if(ok)li.className='ok';li.textContent=c.t;$checks.appendChild(li);});
+  var pct=Math.round(done/CRIT.length*100);
+  $fill.style.width=pct+'%';$pct.textContent=pct+'%';
+  var msg;
+  if(pct===100){msg='Your Skill is ready to test! Copy it and try it with the sample below.';}
+  else if(pct===0){msg='Pick a starting point above, or start from a blank card.';}
+  else{msg=firstMissing.m;}
+  $say.textContent=msg;
+  pctNow=pct;setKit();
+  lastPct=pct;
+  if(save){try{localStorage.setItem(KEY,JSON.stringify({S:S,preset:preset,sample:sample}));$saved.textContent='Saved automatically on this device only.';}catch(e){$saved.textContent='Auto-save is not available in this browser.';}}
+}
+
+function renderSteps(){
+  $steps.innerHTML='';
+  S.steps.forEach(function(v,i){
+    var li=document.createElement('li');
+    var n=document.createElement('span');n.className='n';n.textContent=(i+1)+'.';
+    var inp=document.createElement('input');inp.type='text';inp.value=v;inp.setAttribute('aria-label','Step '+(i+1));inp.placeholder=i===0?'e.g. List the attendees and apologies':'';
+    inp.addEventListener('input',function(){S.steps[i]=inp.value;refresh(true);});
+    function btn(txt,label,fn){var b=document.createElement('button');b.type='button';b.className='ib';b.textContent=txt;b.setAttribute('aria-label',label+' '+(i+1));b.addEventListener('click',fn);return b;}
+    li.appendChild(n);li.appendChild(inp);
+    li.appendChild(btn('▲','Move up step',function(){if(i>0){var t=S.steps[i];S.steps[i]=S.steps[i-1];S.steps[i-1]=t;renderSteps();refresh(true);}}));
+    li.appendChild(btn('▼','Move down step',function(){if(i<S.steps.length-1){var t=S.steps[i];S.steps[i]=S.steps[i+1];S.steps[i+1]=t;renderSteps();refresh(true);}}));
+    li.appendChild(btn('✕','Remove step',function(){S.steps.splice(i,1);renderSteps();refresh(true);}));
+    $steps.appendChild(li);
+  });
+}
+function renderRules(){
+  $rules.innerHTML='';
+  RULES.forEach(function(r,i){
+    var l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=S.rules.indexOf(i)>-1;
+    c.addEventListener('change',function(){var k=S.rules.indexOf(i);if(c.checked&&k<0)S.rules.push(i);if(!c.checked&&k>-1)S.rules.splice(k,1);refresh(true);});
+    l.appendChild(c);l.appendChild(document.createTextNode(r));$rules.appendChild(l);
+  });
+}
+function fillForm(){
+  $name.value=S.name;$desc.value=S.desc;$purpose.value=S.purpose;$inputs.value=S.inputs;$output.value=S.output;$tone.value=S.tone;$custom.value=S.custom;$sample.value=sample;
+  renderSteps();renderRules();
+  $$('.chip',$presets).forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-id')===preset?'true':'false');});
+}
+function applyPreset(p){
+  preset=p.id;
+  S={name:p.name,desc:p.desc,purpose:p.purpose,inputs:p.inputs,steps:p.steps.slice(),output:p.output,tone:p.tone,rules:p.rules.slice(),custom:''};
+  sample=p.sample;
+  fillForm();lastPct=-1;refresh(true);resetReflect();
+  toast(p.id==='blank'?'Blank card ready':'Loaded: '+p.label+'. Now make it yours.');
+}
+PRESETS.forEach(function(p){
+  var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p.label;b.setAttribute('data-id',p.id);b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',function(){applyPreset(p);});$presets.appendChild(b);
+});
+[['name',$name],['desc',$desc],['purpose',$purpose],['inputs',$inputs],['output',$output],['tone',$tone],['custom',$custom]].forEach(function(x){
+  x[1].addEventListener('input',function(){S[x[0]]=x[1].value;refresh(true);});
+});
+$sample.addEventListener('input',function(){sample=$sample.value;refresh(true);});
+$('#addStep').addEventListener('click',function(){S.steps.push('');renderSteps();refresh(true);var ins=$$('input',$steps);if(ins.length)ins[ins.length-1].focus();});
+
+$('#copySkill').addEventListener('click',function(){copyText(buildMd()).then(function(ok){toast(ok?'Skill copied':'Copy failed: select the text and copy it');});});
+$('#dlSkill').addEventListener('click',function(){
+  var blob=new Blob([buildMd()+'\n'],{type:'text/markdown'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='SKILL.md';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},500);toast('Downloaded SKILL.md');
+});
+$('#copyTest').addEventListener('click',function(){
+  var msg='Please use the Skill below to do the task. Follow its steps, output format and rules exactly.\n\n=== SKILL ===\n'+buildMd()+'\n\n=== MY INPUT ===\n'+($sample.value.trim()||'(paste your sample here)');
+  copyText(msg).then(function(ok){toast(ok?'Test message copied. Paste it into your AI tool.':'Copy failed');});
+});
+$('#resetAll').addEventListener('click',function(){
+  if(!confirm('Clear everything you have written on this page?'))return;
+  preset='';sample='';S={name:'',desc:'',purpose:'',inputs:'',steps:['','',''],output:'',tone:'',rules:[],custom:''};
+  try{localStorage.removeItem(KEY);}catch(e){}
+  fillForm();lastPct=-1;refresh(false);resetReflect();toast('Cleared');
+});
+
+/* reflection after testing */
+var refl=$$('#reflect input');
+var reflMsg=$('#reflectMsg');
+function resetReflect(){refl.forEach(function(c){c.checked=false;});updateReflect();}
+function updateReflect(){
+  var n=refl.filter(function(c){return c.checked;}).length;
+  reflAll=(n===refl.length);setKit();
+  if(n===0){reflMsg.textContent='After testing with your AI tool, tick what worked.';}
+  else if(n===refl.length){reflMsg.textContent='Your Skill works as designed. Well done: you can now use it in your office.';}
+  else{reflMsg.textContent='Anything unticked? Improve the matching step or rule above, copy it again and re-test.';}
+}
+refl.forEach(function(c){c.addEventListener('change',updateReflect);});
+
+/* restore saved work */
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){var d=JSON.parse(raw);if(d&&d.S){S=d.S;preset=d.preset||'';sample=d.sample||'';}}
+}catch(e){}
+if(!S.steps||!S.steps.length)S.steps=['','',''];
+fillForm();refresh(false);updateReflect();
+})();
+
+</script>
 </body>
 </html>
