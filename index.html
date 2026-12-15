@@ -368,6 +368,13 @@ footer a{color:#fff}
   section{padding:48px 0}
   .hero{padding:48px 0 64px}
 }
+
+.tab.is-locked .m::before{content:"\1F512  "}
+.tab.is-locked{opacity:.78}
+.locked-card{border:1.5px dashed #b8c2d3;border-radius:8px;padding:34px 22px;text-align:center;color:var(--muted);background:#fff}
+.locked-card img{width:auto!important;height:150px!important;max-width:100%;margin:0 auto 8px;display:block}
+.locked-card h3{font-family:Georgia,serif;color:var(--navy,#1A365D);margin:6px 0}
+#previewBar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#EAA11F;color:#1A365D;text-align:center;font:600 13px system-ui;padding:6px}
 </style>
 </head>
 <body>
@@ -1135,6 +1142,48 @@ todo.forEach(function(c){c.addEventListener('change',todoUpdate);});
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
   },{threshold:0,rootMargin:'0px 0px -12% 0px'});
   els.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+})();
+</script>
+<script>
+/* Sessions open when their number is listed in unlock.json (checked every 20 seconds).
+   Facilitator preview: add ?preview=CODE to the address. Only a hash of the code is stored here. */
+(function(){
+var HASH='1b22df687469754d80d702e79bead01585751ebc9a41abdc798cfd771bc052c9',locked={},stash={},preview=false;
+var panels=[].slice.call(document.querySelectorAll('.panel')),tabs=[].slice.call(document.querySelectorAll('.tab'));
+function lock(i){
+  if(locked[i]||!panels[i])return;var p=panels[i],f=document.createDocumentFragment();
+  while(p.firstChild)f.appendChild(p.firstChild);
+  stash[i]=f;locked[i]=true;tabs[i].classList.add('is-locked');
+  var d=document.createElement('div');d.className='container locked-card';d.setAttribute('data-lock','1');
+  d.innerHTML='<img src="assets/kit/kit-clipboard.webp" alt=""><h3>Session '+(i+1)+' opens during the workshop</h3><p>Tuesday, 19 January 2027, 2.00 pm to 4.00 pm. See you at InTELECT Smart Classroom.</p>';
+  p.appendChild(d);
+}
+function unlock(i){
+  if(!locked[i])return;var p=panels[i];
+  while(p.firstChild)p.removeChild(p.firstChild);
+  p.appendChild(stash[i]);delete stash[i];delete locked[i];tabs[i].classList.remove('is-locked');
+}
+function apply(list){
+  panels.forEach(function(_,i){(preview||list.indexOf(String(i+1))>-1)?unlock(i):lock(i);});
+}
+function check(){
+  fetch('unlock.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
+   .then(function(j){apply((j.unlocked||[]).map(String));}).catch(function(){apply([]);});
+}
+var code=new URLSearchParams(location.search).get('preview');
+function start(){check();setInterval(check,20000);}
+if(code&&window.crypto&&crypto.subtle){
+  crypto.subtle.digest('SHA-256',new TextEncoder().encode(code.trim())).then(function(b){
+    var hex=[].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+    preview=hex===HASH;
+    if(preview){var bar=document.createElement('div');bar.id='previewBar';bar.textContent='Facilitator preview: every session is open';document.body.appendChild(bar);}
+    start();
+  });
+}else{
+  lockAll();start();
+}
+function lockAll(){panels.forEach(function(_,i){lock(i);});}
+lockAll();
 })();
 </script>
 </body>
