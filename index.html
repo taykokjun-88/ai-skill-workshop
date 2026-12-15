@@ -1155,7 +1155,8 @@ function lock(i){
   while(p.firstChild)f.appendChild(p.firstChild);
   stash[i]=f;locked[i]=true;tabs[i].classList.add('is-locked');
   var d=document.createElement('div');d.className='container locked-card';d.setAttribute('data-lock','1');
-  d.innerHTML='<img src="assets/kit/kit-clipboard.webp" alt=""><h3>Session '+(i+1)+' opens during the workshop</h3><p>Tuesday, 19 January 2027, 2.00 pm to 4.00 pm. See you at InTELECT Smart Classroom.</p>';
+  var ti=tabs[i].querySelector('.t').textContent,tm=tabs[i].querySelector('.m').textContent;
+  d.innerHTML='<img src="assets/kit/kit-clipboard.webp" alt=""><p style="margin:0;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px">Session '+(i+1)+' of 6 &middot; '+tm+'</p><h3>'+ti+'</h3><p>The details of this session open during the workshop on Tuesday, 19 January 2027.</p>';
   p.appendChild(d);
 }
 function unlock(i){
